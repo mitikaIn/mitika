@@ -1,0 +1,181 @@
+@property --width {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --height {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --scale {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --rotation {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@property --filter {
+  syntax: "<url> | none";
+  inherits: true;
+  initial-value: none;
+}
+
+@property --duration {
+  syntax: "time";
+  inherits: true;
+  initial-value: 0ms;
+}
+
+@property --boundingWidth {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --boundingHeight {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --carouselListGapFactor {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --carouselListGap {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --carouselItemHalf {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.pdfCarousel {
+  justify-content: safe center;
+  scroll-snap-type: x proximity;
+}
+
+.pdfCarouselList {
+  --carouselListGap: calc(var(--carouselListGapFactor) * var(--spacing));
+  container-type: inline-size;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  gap: var(--carouselListGap);
+  align-items: safe center;
+}
+
+.pdfCarouselItem {
+  --carouselItemHalf: calc((100cqw - var(--carouselListGap)) / 2);
+}
+
+.pdfCarousel[data-layout="freeFlow"] {
+  scroll-snap-type: none;
+}
+
+.pdfCarousel[data-layout="single"] .pdfCarouselItem {
+  --side: max(0px, calc((100cqw - var(--boundingWidth)) / 2));
+  margin-left: var(--side);
+  margin-right: var(--side);
+  scroll-margin-left: var(--side);
+  scroll-snap-align: start;
+}
+
+.pdfCarousel[data-layout="dualStart"] .pdfCarouselItem:nth-child(odd),
+.pdfCarousel[data-layout="dualEnd"] .pdfCarouselItem:nth-child(odd) {
+  --lead: max(0px, calc(var(--carouselItemHalf) - var(--boundingWidth)));
+  margin-left: var(--lead);
+  scroll-margin-left: var(--lead);
+  scroll-snap-align: start;
+}
+
+.pdfCarousel[data-layout="dualStart"] .pdfCarouselItem:nth-child(even),
+.pdfCarousel[data-layout="dualEnd"] .pdfCarouselItem:nth-child(even) {
+  margin-right: max(0px, calc(var(--carouselItemHalf) - var(--boundingWidth)));
+}
+
+.pdfPage {
+  --w: calc(var(--width) * var(--scale));
+  --h: calc(var(--height) * var(--scale));
+  --cos: abs(cos(var(--rotation)));
+  --sin: abs(sin(var(--rotation)));
+  --boundingWidth: calc((var(--w) * var(--cos)) + (var(--h) * var(--sin)));
+  --boundingHeight: calc((var(--w) * var(--sin)) + (var(--h) * var(--cos)));
+
+  position: relative;
+  width: var(--boundingWidth);
+  height: var(--boundingHeight);
+  transition: var(--duration) ease-in-out;
+  transition-property: width, height, margin;
+}
+
+.pdfPage > * {
+  position: absolute;
+  width: calc(var(--width));
+  height: calc(var(--height));
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  rotate: var(--rotation);
+  scale: var(--scale);
+  transform-origin: center center;
+  transition-property: transform, opacity;
+}
+
+[data-flip="true"] .pdfPage > * {
+  transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdfPage {
+    --duration: 0s !important;
+  }
+}
+
+.pdfTint {
+  filter: var(--filter);
+}
+
+.pdfNode {
+  position: absolute;
+}
+
+.pdfTextNode {
+  white-space: pre;
+  color: transparent;
+  transform-origin: 0px 0px;
+}
+
+[data-text="false"] .pdfTextNode {
+  display: none;
+}
+
+.pdfInternalLinkNode {
+  cursor: pointer;
+}
+
+[data-internal-links="false"] .pdfInternalLinkNode {
+  display: none;
+}
+
+.pdfExternalLinkNode {
+  cursor: pointer;
+}
+
+[data-external-links="false"] .pdfExternalLinkNode {
+  display: none;
+}

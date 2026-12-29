@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@import "../../components/Pdf/main.css";
+
+@plugin "daisyui" {
+  logs: false;
+  themes:
+    abyss,
+    acid,
+    aqua,
+    autumn,
+    black,
+    bumblebee,
+    business,
+    caramellatte,
+    cmyk,
+    coffee,
+    corporate,
+    cupcake,
+    cyberpunk,
+    dark,
+    dim,
+    dracula --prefersdark,
+    emerald,
+    fantasy,
+    forest,
+    garden,
+    halloween,
+    lemonade,
+    light,
+    lofi,
+    luxury,
+    night,
+    nord,
+    pastel,
+    retro,
+    silk,
+    sunset,
+    synthwave,
+    valentine,
+    winter --default,
+    wireframe;
+}
+
+@property --fabPetalAngle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.fabCore {
+  &:has(:checked) ~ .fabPetal {
+    opacity: 1;
+    visibility: visible;
+    inset-inline-end: calc(var(--r) * cos(var(--fabPetalAngle)));
+    inset-block-end: calc(var(--r) * sin(var(--fabPetalAngle)));
+  }
+}
+
+.fabPetal {
+  --r: calc(100% + 2rem);
+  --duration: 300ms;
+
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--duration) ease-in-out;
+}

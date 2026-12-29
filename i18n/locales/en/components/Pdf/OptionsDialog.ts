@@ -1,0 +1,41 @@
+export default {
+  title: "Options",
+  appearance: {
+    title: "Appearance",
+    zoom: "Zoom",
+    resizePolicy: {
+      label: "Resize policy",
+      placeholder: "Choose a resize policy",
+      none: "None",
+      fitWidth: "Fit width",
+      fitHeight: "Fit height",
+      fitPage: "Fit page",
+    },
+    layout: {
+      label: "Layout",
+      placeholder: "Choose a layout",
+      single: "Single",
+      dualStart: "Dual start",
+      dualEnd: "Dual end",
+      freeFlow: "Free flow",
+    },
+  },
+  interaction: {
+    title: "Interaction",
+    mode: { label: "Mode", navigate: "Navigate", select: "Select" },
+    textSelection: "Text selection",
+    internalLinks: "Internal links",
+    externalLinks: "External links",
+  },
+  colorScheme: {
+    title: "Color scheme",
+    sample: "Aa",
+    original: "Original",
+    invert: "Invert",
+    theme: "Theme",
+    sepia: "Sepia",
+    solarizedDark: "Solarized dark",
+    solarizedLight: "Solarized light",
+  },
+  orientation: { title: "Orientation", flip: "Flip" },
+};

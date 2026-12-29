@@ -1,0 +1,46 @@
+{
+  "name": "mitika",
+  "version": "0.1",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "build": "nuxt generate",
+    "checkFormat": "oxfmt --check",
+    "dev": "nuxt dev",
+    "format": "oxfmt",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "@formkit/auto-animate": "^0.11",
+    "@mitikaIn/parkhi": "github:mitikaIn/parkhi#8903ebf06f0ced5d4737904e2823da11fd69d1aa",
+    "@nuxtjs/i18n": "^10.8",
+    "@phosphor-icons/vue": "^2.2",
+    "@sqlite.org/sqlite-wasm": "^3.55.0-build1",
+    "@tailwindcss/vite": "^4.3",
+    "daisyui": "^5.8",
+    "mupdf": "^1.28",
+    "nuxt": "^4.7",
+    "std-env": "^4.3.0",
+    "tailwindcss": "^4.3",
+    "vue": "latest",
+    "vue-router": "latest"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.84.0",
+    "typescript": "^6.0",
+    "vue-tsc": "^3.4"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": ">=12.0.0 <13.0.0",
+      "onFail": "download"
+    }
+  },
+  "url": {
+    "dev": "https://dev.mitika.in",
+    "prod": "https://app.mitika.in"
+  }
+}
