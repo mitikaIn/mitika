@@ -17,7 +17,10 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: "en" },
       title: meta.name,
-      link: [{ rel: "icon", href: "/icon.png" }],
+      link: [
+        { rel: "icon", href: "/icon.png" },
+        { rel: "manifest", href: "/manifest.webmanifest" },
+      ],
       meta: [
         { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
         { name: "color-scheme", content: "light dark" },
@@ -35,6 +38,7 @@ export default defineNuxtConfig({
     locales: [{ code: "en", language: "en-US", files: ["en/index.ts"] }],
   },
   experimental: { viteEnvironmentApi: true },
+  nitro: { prerender: { routes: ["/manifest.webmanifest"] } },
   vite: {
     build: { target: "esnext" },
     plugins: [
