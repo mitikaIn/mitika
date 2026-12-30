@@ -29,7 +29,7 @@ export default defineNuxtConfig({
     },
   },
   compatibilityDate: "2026-12-29",
-  css: ["~/assets/css/main.css"],
+  css: ["@/assets/css/main.css"],
   devtools: { enabled: false },
   experimental: { viteEnvironmentApi: true },
   i18n: {
