@@ -13,7 +13,7 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: "en" },
       title: app.name,
       link: [
-        { rel: "icon", href: "/icon.png" },
+        { rel: "icon", href: "/icons/iconBackground512.png" },
         { rel: "manifest", href: "/manifest.webmanifest" },
       ],
       meta: [
@@ -24,7 +24,10 @@ export default defineNuxtConfig({
         { property: "og:url", content: appUrl },
         { property: "og:title", content: app.name },
         { property: "og:description", content: app.description },
-        { property: "og:image", content: new URL("/icon.png", appUrl).toString() },
+        {
+          property: "og:image",
+          content: new URL("/icons/iconBackground512.png", appUrl).toString(),
+        },
       ],
     },
   },
