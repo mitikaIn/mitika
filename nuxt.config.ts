@@ -1,7 +1,7 @@
 import tailwindcss from "@tailwindcss/vite";
 import { env } from "std-env";
 
-import meta from "./i18n/locales/en/app";
+import app from "./i18n/locales/en/app";
 import { url } from "./package.json" with { type: "json" };
 
 const appUrl = env.DEPLOY == "prod" ? url.prod : url.dev;
@@ -11,7 +11,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: "en" },
-      title: meta.name,
+      title: app.name,
       link: [
         { rel: "icon", href: "/icon.png" },
         { rel: "manifest", href: "/manifest.webmanifest" },
@@ -19,11 +19,11 @@ export default defineNuxtConfig({
       meta: [
         { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
         { name: "color-scheme", content: "light dark" },
-        { name: "description", content: meta.description },
+        { name: "description", content: app.description },
         { property: "og:type", content: "website" },
         { property: "og:url", content: appUrl },
-        { property: "og:title", content: meta.name },
-        { property: "og:description", content: meta.description },
+        { property: "og:title", content: app.name },
+        { property: "og:description", content: app.description },
         { property: "og:image", content: new URL("/icon.png", appUrl).toString() },
       ],
     },
