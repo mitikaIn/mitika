@@ -8,11 +8,6 @@ const appUrl = env.DEPLOY == "prod" ? url.prod : url.dev;
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  compatibilityDate: "2026-12-29",
-  ssr: false,
-  devtools: { enabled: false },
-  modules: ["@formkit/auto-animate/nuxt", "@nuxtjs/i18n"],
-  css: ["~/assets/css/main.css"],
   app: {
     head: {
       htmlAttrs: { lang: "en" },
@@ -33,14 +28,23 @@ export default defineNuxtConfig({
       ],
     },
   },
+  compatibilityDate: "2026-12-29",
+  css: ["~/assets/css/main.css"],
+  devtools: { enabled: false },
+  experimental: { viteEnvironmentApi: true },
   i18n: {
     defaultLocale: "en",
     locales: [{ code: "en", language: "en-US", files: ["en/index.ts"] }],
   },
-  experimental: { viteEnvironmentApi: true },
+  modules: ["@formkit/auto-animate/nuxt", "@nuxtjs/i18n"],
   nitro: { prerender: { routes: ["/manifest.webmanifest"] } },
+  ssr: false,
   vite: {
     build: { target: "esnext" },
+    optimizeDeps: {
+      exclude: ["@sqlite.org/sqlite-wasm", "mupdf"],
+      include: ["@mitikaIn/parkhi", "@mitikaIn/parkhi/logging", "@phosphor-icons/vue"],
+    },
     plugins: [
       tailwindcss(),
       {
@@ -54,10 +58,6 @@ export default defineNuxtConfig({
         },
       },
     ],
-    optimizeDeps: {
-      exclude: ["@sqlite.org/sqlite-wasm", "mupdf"],
-      include: ["@mitikaIn/parkhi", "@mitikaIn/parkhi/logging", "@phosphor-icons/vue"],
-    },
     worker: { format: "es" },
   },
 });
