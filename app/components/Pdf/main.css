@@ -133,7 +133,8 @@
   rotate: var(--rotation);
   scale: var(--scale);
   transform-origin: center center;
-  transition-property: transform, opacity;
+  transition: var(--duration) ease-in-out;
+  transition-property: transform, translate, rotate, scale, opacity;
 }
 
 [data-flip="true"] .pdfPage > * {
