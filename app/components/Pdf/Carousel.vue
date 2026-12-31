@@ -257,6 +257,7 @@ function onIntersectionTimeout() {
     minIndex = Math.min(index, minIndex);
     maxIndex = Math.max(index, maxIndex);
   }
+  if (minIndex == Infinity || maxIndex == -Infinity) return;
 
   debug(`settings pages from ${minIndex} to ${maxIndex} as visible`);
   for (const [indexStr, data] of indexToData.entries()) {
