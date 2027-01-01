@@ -77,6 +77,7 @@
             {{ t("stroke.color") }}
           </span>
           <input
+            :disabled="tool == AnnotationTool.Eraser"
             v-model="color"
             type="color" />
         </label>
