@@ -177,8 +177,6 @@ export function newObjectDb(object: Object): ObjectDb {
     details = { name: object.name };
   } else if (object.type == ObjectType.Note) {
     details = { name: object.name, description: object.description };
-  } else if (object.type == ObjectType.PdfAnnotation) {
-    details = { name: object.name, width: object.width, height: object.height };
   } else {
     throw new Error(`unknown object type ${(object as any).type}`);
   }
@@ -209,14 +207,6 @@ export function newObject(objectDb: ObjectDb): Object {
       type: ObjectType.Note,
       name: detailsDb.name,
       description: detailsDb.description,
-    };
-  } else if (objectDb.type == ObjectType.PdfAnnotation) {
-    return {
-      ...base,
-      type: ObjectType.PdfAnnotation,
-      name: detailsDb.name,
-      width: detailsDb.width,
-      height: detailsDb.height,
     };
   } else {
     throw new Error(`unknown object type ${objectDb.type}`);

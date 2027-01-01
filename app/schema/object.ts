@@ -37,22 +37,4 @@ export function newNote(
   return { id: id(), itemId, position, type: ObjectType.Note, name, description };
 }
 
-export interface PdfAnnotation extends ObjectBase {
-  position: PdfPosition;
-  type: ObjectType.PdfAnnotation;
-  name: string;
-  width: number;
-  height: number;
-}
-
-export function newPdfAnnotation(
-  itemId: string,
-  position: PdfPosition,
-  name: string,
-  width: number,
-  height: number,
-): PdfAnnotation {
-  return { id: id(), itemId, position, type: ObjectType.PdfAnnotation, name, width, height };
-}
-
-export type Object = Mark | Note | PdfAnnotation;
+export type Object = Mark | Note;
