@@ -13,12 +13,20 @@
       v-show="previewUrl"
       class="pdfTint z-1 max-w-none"
       :src="previewUrl || undefined" />
+    <PdfAnnotationBoard
+      :class="annotationOptions.on ? 'z-4' : 'z-3'"
+      :index="page.index"
+      :height="page.height"
+      ref="board"
+      :width="page.width" />
     <svg
-      class="fill-info/50 z-3"
+      :class="annotationOptions.on ? 'z-3' : 'z-4'"
+      class="fill-info/50"
       ref="searchOverlay"
       :viewbox="`0 0 ${page.width} ${page.height}`" />
     <div
-      class="z-4"
+      v-show="!annotationOptions.on"
+      class="z-5"
       ref="nodesOverlay" />
   </li>
 </template>
@@ -33,6 +41,7 @@ export interface InstanceData {
 import { useLogger } from "@/logging";
 import type { PdfPage, PdfPosition } from "@/schema";
 
+import { ANNOTATION_OPTIONS } from "./keys";
 import {
   type ImageBlock,
   type MuPdf,
@@ -55,6 +64,8 @@ const emit = defineEmits<{
   mounted: [data: InstanceData];
 }>();
 
+const annotationOptions = inject(ANNOTATION_OPTIONS)!;
+
 const { debug } = useLogger("pdfPage");
 
 let visible = false;
@@ -68,6 +79,7 @@ const previewUrl = ref<string | null>(null);
 
 const element = useTemplateRef("element");
 const cursor = useTemplateRef("cursor");
+const board = useTemplateRef("board");
 const searchOverlay = useTemplateRef("searchOverlay");
 const nodesOverlay = useTemplateRef("nodesOverlay");
 
@@ -259,6 +271,7 @@ async function loadNodes() {
 async function onVisible() {
   await loadPreview();
   await loadImage();
+  board.value?.setVisible(true);
   await loadNodes();
   await loadSearch();
 }
@@ -277,6 +290,8 @@ function onInvisible() {
   }
 
   nodesOverlay.value?.replaceChildren();
+
+  board.value?.setVisible(false);
 
   if (getImageTask != null) {
     getImageTask.cancel();
