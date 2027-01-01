@@ -39,32 +39,35 @@
             ref="markButton"
             :item="pdf"
             @refresh="onRefreshMarks" />
+          <PdfAnnotationButton
+            v-model="annotationOptions.on"
+            :index="3" />
           <MenuItem
-            :index="3"
+            :index="4"
             :label="t('actions.addNote')"
             @click="noteDialog?.toggle()">
             <PhNote class="size-6" />
           </MenuItem>
           <MenuItem
-            :index="4"
+            :index="5"
             :label="t('actions.search')"
             @click="searchDialog?.toggle()">
             <PhMagnifyingGlass class="size-6" />
           </MenuItem>
           <MenuItem
-            :index="5"
+            :index="6"
             :label="t('actions.marks')"
             @click="marksDialog?.toggle()">
             <PhBookmarks class="size-6" />
           </MenuItem>
           <MenuItem
-            :index="6"
+            :index="7"
             :label="t('actions.notes')"
             @click="notesDialog?.toggle()">
             <PhNotepad class="size-6" />
           </MenuItem>
           <MenuItem
-            :index="7"
+            :index="8"
             :label="t('actions.close')"
             @click="emit('close')">
             <PhX class="size-6" />
@@ -82,6 +85,12 @@
           :query="query"
           ref="carousel"
           :rotation="pdf.rotation" />
+        <button
+          v-show="annotationOptions.on"
+          class="btn btn-secondary btn-circle absolute inset-e-4 inset-be-1/2 z-10 opacity-75"
+          @click="annotationOptionsDialog?.toggle()">
+          <PhPalette class="size-6" />
+        </button>
         <button
           v-show="!focus"
           class="btn btn-primary btn-circle absolute inset-e-4 inset-be-4 z-10 truncate opacity-75"
@@ -110,6 +119,12 @@
         v-model:rotation="pdf.rotation"
         v-model:scale="pdf.scale"
         ref="optionsDialog" />
+      <PdfAnnotationOptionsDialog
+        v-model:color="annotationOptions.color"
+        v-model:opacity="annotationOptions.opacity"
+        v-model:size="annotationOptions.size"
+        v-model:tool="annotationOptions.tool"
+        ref="annotationOptionsDialog" />
       <NoteDialog
         :item="pdf"
         ref="noteDialog"
@@ -149,6 +164,7 @@ import {
   PhMagnifyingGlass,
   PhListNumbers,
   PhBookmarks,
+  PhPalette,
   PhX,
   PhNote,
   PhSliders,
@@ -171,7 +187,8 @@ import {
 } from "@/schema";
 import { sanitize } from "@/utils";
 
-import { PREVIEW_SIZE } from "./common";
+import { PREVIEW_SIZE, AnnotationTool } from "./common";
+import { ANNOTATION_OPTIONS, type AnnotationOptions } from "./keys";
 import { MuPdf } from "./muPdf";
 
 const { focus, focusButtonId, focusButtonPetalAngle, pdf } = defineProps<{
@@ -192,6 +209,10 @@ const database = useDatabase();
 const { debug } = useLogger("pdfViewer");
 
 const DURATION = 300;
+const DEFAULT_ANNOTATION_TOOL = AnnotationTool.Pencil;
+const DEFAULT_ANNOTATION_COLOR = "yellow";
+const DEFAULT_ANNOTATION_SIZE = 16;
+const DEFAULT_ANNOTATION_OPACITY = 50;
 
 enum State {
   Opening,
@@ -202,10 +223,20 @@ const state = ref(State.Opening);
 const muPdf = shallowRef<MuPdf | null>(null);
 const pages = shallowRef<PdfPages | null>(null);
 const query = ref("");
+const annotationOptions = ref<AnnotationOptions>({
+  id: "",
+  bookId: "",
+  on: false,
+  tool: DEFAULT_ANNOTATION_TOOL,
+  color: DEFAULT_ANNOTATION_COLOR,
+  size: DEFAULT_ANNOTATION_SIZE,
+  opacity: DEFAULT_ANNOTATION_OPACITY,
+});
 
 const outlinesDialog = useTemplateRef("outlinesDialog");
 const optionsDialog = useTemplateRef("optionsDialog");
 const markButton = useTemplateRef("markButton");
+const annotationOptionsDialog = useTemplateRef("annotationOptionsDialog");
 const noteDialog = useTemplateRef("noteDialog");
 const searchDialog = useTemplateRef("searchDialog");
 const marksDialog = useTemplateRef("marksDialog");
@@ -221,6 +252,7 @@ const interaction = computed(() => {
   return { text, internalLinks, externalLinks };
 });
 
+provide(ANNOTATION_OPTIONS, annotationOptions);
 provide(FORMAT_POSITION, formatPosition);
 
 watch(
@@ -244,6 +276,7 @@ async function close(pdf: Pdf) {
   debug(`closing ${pdf.id}`);
   state.value = State.Opening;
 
+  annotationOptions.value.on = false;
   muPdf.value?.close();
   pages.value = null;
 
@@ -253,6 +286,9 @@ async function close(pdf: Pdf) {
 async function open(pdf: Pdf) {
   debug(`opening ${pdf.id}`);
   state.value = State.Opening;
+
+  annotationOptions.value.id = pdf.id;
+  annotationOptions.value.bookId = pdf.bookId;
 
   const content = await database.getItemAsset(pdf.bookId, pdf.id, AssetType.Content, null);
   if (content == null) throw new Error("unknown content");
