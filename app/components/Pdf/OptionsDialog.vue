@@ -42,9 +42,9 @@
           @change="resizePolicy = PdfResizePolicy.None" />
         <label
           class="label"
-          for="resizePolicy"
-          >{{ t("appearance.resizePolicy.label") }}</label
-        >
+          for="resizePolicy">
+          {{ t("appearance.resizePolicy.label") }}
+        </label>
         <select
           v-model="resizePolicy"
           class="select w-full"

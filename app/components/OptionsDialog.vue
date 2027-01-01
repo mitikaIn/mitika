@@ -37,9 +37,9 @@
         </select>
         <label
           class="label"
-          for="sort"
-          >{{ t("sort.label") }}</label
-        >
+          for="sort">
+          {{ t("sort.label") }}
+        </label>
         <select
           v-model="sort"
           class="select w-full"

@@ -44,9 +44,9 @@
           <span
             :class="spanClassForLevel(log.level)"
             class="inline-block"
-            :style="{ width: `${maxLevelLength}ch` }"
-            >{{ log.level }}</span
-          >
+            :style="{ width: `${maxLevelLength}ch` }">
+            {{ log.level }}
+          </span>
           {{ " " }}
           <span>{{ formatDate(log.date) }}</span>
           {{ " " }}

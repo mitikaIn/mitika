@@ -38,8 +38,8 @@
           type="range" />
         <label
           class="label"
-          for="rate"
-          >{{ t("rate") }}
+          for="rate">
+          {{ t("rate") }}
         </label>
         <div class="flex w-full flex-row items-center gap-2">
           <span>{{ formatRate(MIN_RATE) }}</span>

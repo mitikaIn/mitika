@@ -100,8 +100,8 @@
           type="range" />
         <label
           class="label"
-          for="opacity"
-          >{{ t("stroke.opacity") }}
+          for="opacity">
+          {{ t("stroke.opacity") }}
         </label>
         <div class="flex w-full flex-row items-center gap-2">
           <span>{{ MIN_OPACITY }}</span>
