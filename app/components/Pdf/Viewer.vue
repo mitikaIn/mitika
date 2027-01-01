@@ -210,9 +210,9 @@ const { debug } = useLogger("pdfViewer");
 
 const DURATION = 300;
 const DEFAULT_ANNOTATION_TOOL = AnnotationTool.Pencil;
-const DEFAULT_ANNOTATION_COLOR = "yellow";
+const DEFAULT_ANNOTATION_COLOR = "black";
 const DEFAULT_ANNOTATION_SIZE = 16;
-const DEFAULT_ANNOTATION_OPACITY = 50;
+const DEFAULT_ANNOTATION_OPACITY = 100;
 
 enum State {
   Opening,
