@@ -27,6 +27,7 @@
           <input
             v-model="hours"
             class="input basis-2/4"
+            id="hours"
             :max="maxHours"
             min="0"
             :placeholder="t('fields.position.hours')"

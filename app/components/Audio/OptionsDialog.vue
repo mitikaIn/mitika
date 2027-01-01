@@ -31,6 +31,7 @@
         <input
           v-model.number="volume"
           class="range w-full"
+          id="volume"
           :max="MAX_VOLUME"
           :min="MIN_VOLUME"
           :step="VOLUME_STEP"
@@ -48,6 +49,7 @@
         <input
           v-model.number="rate"
           class="range w-full"
+          id="rate"
           :max="MAX_RATE"
           :min="MIN_RATE"
           :step="RATE_STEP"

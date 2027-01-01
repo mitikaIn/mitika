@@ -93,6 +93,7 @@
         <input
           v-model.number="size"
           class="range w-full"
+          id="size"
           :max="MAX_SIZE"
           :min="MIN_SIZE"
           :step="SIZE_STEP"
@@ -110,6 +111,7 @@
         <input
           v-model.number="opacity"
           class="range w-full"
+          id="opacity"
           :max="MAX_OPACITY"
           :min="MIN_OPACITY"
           :step="OPACITY_STEP"

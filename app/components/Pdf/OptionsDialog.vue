@@ -21,7 +21,9 @@
         <legend class="fieldset-legend">
           {{ t("appearance.title") }}
         </legend>
-        <label class="label">
+        <label
+          class="label"
+          for="zoom">
           {{ t("appearance.zoom") }}
         </label>
         <div class="flex w-full flex-row items-center gap-2">
@@ -32,6 +34,7 @@
         <input
           v-model.number="scale"
           class="range w-full"
+          id="zoom"
           :max="MAX_SCALE"
           :min="MIN_SCALE"
           :step="SCALE_STEP"
