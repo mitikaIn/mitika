@@ -151,6 +151,14 @@ const MIN_OPACITY = 1;
 const MAX_OPACITY = 100;
 const OPACITY_STEP = 1;
 
+interface Configuration {
+  color: string;
+  size: number;
+  opacity: number;
+}
+
+const configs: Map<AnnotationTool, Configuration> = new Map();
+
 const dialog = useTemplateRef("dialog");
 
 const previewStyle = computed(() => {
@@ -176,6 +184,42 @@ const previewStyle = computed(() => {
     width: `${width}px`,
   };
 });
+
+watch(
+  tool,
+  (newTool, oldTool) => {
+    if (oldTool != undefined)
+      configs.set(oldTool, { color: color.value, size: size.value, opacity: opacity.value });
+
+    if (newTool == AnnotationTool.Eraser) {
+      color.value = "white";
+      size.value = 48;
+      opacity.value = 100;
+    } else if (newTool == AnnotationTool.Highlighter) {
+      color.value = "yellow";
+      size.value = 32;
+      opacity.value = 50;
+    } else if (newTool == AnnotationTool.Neon) {
+      color.value = "purple";
+      size.value = 16;
+      opacity.value = 50;
+    } else if (newTool == AnnotationTool.Pencil) {
+      color.value = "black";
+      size.value = 16;
+      opacity.value = 100;
+    } else {
+      throw new Error(`unknown tool ${newTool}`);
+    }
+
+    const config = configs.get(newTool);
+    if (config == undefined) return;
+
+    color.value = config.color;
+    size.value = config.size;
+    opacity.value = config.opacity;
+  },
+  { immediate: true },
+);
 
 defineExpose({ toggle });
 
