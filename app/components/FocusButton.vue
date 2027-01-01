@@ -1,5 +1,5 @@
 <template>
-  <div class="absolute inset-e-4 inset-be-4 z-4">
+  <div class="absolute inset-e-4 inset-be-4 z-10">
     <label class="fabCore btn btn-primary btn-circle relative opacity-75">
       <input
         v-model="open"

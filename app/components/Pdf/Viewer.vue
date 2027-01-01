@@ -84,7 +84,7 @@
           :rotation="pdf.rotation" />
         <button
           v-show="!focus"
-          class="btn btn-primary btn-circle absolute inset-e-4 inset-be-4 z-4 truncate opacity-75"
+          class="btn btn-primary btn-circle absolute inset-e-4 inset-be-4 z-10 truncate opacity-75"
           @click="previewsDialog?.toggle()">
           {{ formatPosition(pdf.position) }}
         </button>
