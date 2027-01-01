@@ -254,7 +254,7 @@ async function open(pdf: Pdf) {
   debug(`opening ${pdf.id}`);
   state.value = State.Opening;
 
-  const content = await database.getItemAsset(pdf.bookId, pdf.id, AssetType.Content);
+  const content = await database.getItemAsset(pdf.bookId, pdf.id, AssetType.Content, null);
   if (content == null) throw new Error("unknown content");
 
   muPdf.value = new MuPdf(PREVIEW_SIZE);
@@ -273,7 +273,7 @@ async function open(pdf: Pdf) {
 
     if (metadata.cover) {
       metadata.cover = await sanitize(metadata.cover);
-      await database.putItemAsset(pdf.bookId, pdf.id, AssetType.Cover, metadata.cover);
+      await database.putItemAsset(pdf.bookId, pdf.id, AssetType.Cover, null, metadata.cover);
     }
 
     if (!pdf.userSetName && metadata.name != null) {

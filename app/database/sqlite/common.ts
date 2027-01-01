@@ -37,9 +37,28 @@ type RequestBase =
   | { type: "getItem"; itemId: string; itemType: ItemType }
   | { type: "putItem"; item: Item }
   | { type: "delItem"; item: Item }
-  | { type: "getItemAsset"; bookId: string; itemId: string; assetType: AssetType }
-  | { type: "putItemAsset"; bookId: string; itemId: string; assetType: AssetType; asset: Blob }
-  | { type: "delItemAsset"; bookId: string; itemId: string; assetType: AssetType }
+  | {
+      type: "getItemAsset";
+      bookId: string;
+      itemId: string;
+      assetType: AssetType;
+      key: string | null;
+    }
+  | {
+      type: "putItemAsset";
+      bookId: string;
+      itemId: string;
+      assetType: AssetType;
+      key: string | null;
+      asset: Blob;
+    }
+  | {
+      type: "delItemAsset";
+      bookId: string;
+      itemId: string;
+      assetType: AssetType;
+      key: string | null;
+    }
   | { type: "getInfo"; itemId: string; infoType: InfoType }
   | { type: "putInfo"; info: Info }
   | { type: "getObjectsLength"; itemId: string; objectType: ObjectType; pattern: string }

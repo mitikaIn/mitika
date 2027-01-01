@@ -230,7 +230,7 @@ async function open(audio: Audio) {
   debug(`opening ${audio.id}`);
   state.value = State.Opening;
 
-  const content = await database.getItemAsset(audio.bookId, audio.id, AssetType.Content);
+  const content = await database.getItemAsset(audio.bookId, audio.id, AssetType.Content, null);
   if (content == null) throw new Error("unknown content");
 
   src.value = URL.createObjectURL(content);
@@ -246,7 +246,7 @@ async function open(audio: Audio) {
 
       if (metadata.cover) {
         metadata.cover = await sanitize(metadata.cover);
-        await database.putItemAsset(audio.bookId, audio.id, AssetType.Cover, metadata.cover);
+        await database.putItemAsset(audio.bookId, audio.id, AssetType.Cover, null, metadata.cover);
       }
 
       if (!audio.userSetName && metadata.name != null) {

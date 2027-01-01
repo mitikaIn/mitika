@@ -162,7 +162,7 @@ async function onAddClick() {
     const name = title(file.name);
     const item = newItem(book.id, name, ITEM_TYPES_MAP.get(file.type)!);
     await database.putItem(item);
-    await database.putItemAsset(item.bookId, item.id, AssetType.Content, file);
+    await database.putItemAsset(item.bookId, item.id, AssetType.Content, null, file);
   }
 
   await refresh(true);

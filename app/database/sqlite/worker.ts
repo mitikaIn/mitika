@@ -421,8 +421,16 @@ async function onDelItem(id: number, item: Item) {
   postMessage(response);
 }
 
-async function onGetItemAsset(id: number, bookId: string, itemId: string, assetType: AssetType) {
-  const asset = await storage.read([ROOT, "books", bookId, "items", itemId, assetType]);
+async function onGetItemAsset(
+  id: number,
+  bookId: string,
+  itemId: string,
+  assetType: AssetType,
+  key: string | null,
+) {
+  const path = [ROOT, "books", bookId, "items", itemId, assetType];
+  if (key != null) path.push(key);
+  const asset = await storage.read(path);
 
   const response: Response = { type: "getItemAsset", id, asset };
   postMessage(response);
@@ -433,16 +441,27 @@ async function onPutItemAsset(
   bookId: string,
   itemId: string,
   assetType: AssetType,
+  key: string | null,
   asset: Blob,
 ) {
-  await storage.write([ROOT, "books", bookId, "items", itemId, assetType], asset);
+  const path = [ROOT, "books", bookId, "items", itemId, assetType];
+  if (key != null) path.push(key);
+  await storage.write(path, asset);
 
   const response: Response = { type: "putItemAsset", id };
   postMessage(response);
 }
 
-async function onDelItemAsset(id: number, bookId: string, itemId: string, assetType: AssetType) {
-  await storage.remove([ROOT, "books", bookId, "items", itemId, assetType]);
+async function onDelItemAsset(
+  id: number,
+  bookId: string,
+  itemId: string,
+  assetType: AssetType,
+  key: string | null,
+) {
+  const path = [ROOT, "books", bookId, "items", itemId, assetType];
+  if (key != null) path.push(key);
+  await storage.remove(path);
 
   const response: Response = { type: "delItemAsset", id };
   postMessage(response);
@@ -642,11 +661,18 @@ function onMessage(message: MessageEvent) {
   } else if (request.type == "delItem") {
     onDelItem(request.id, request.item);
   } else if (request.type == "getItemAsset") {
-    onGetItemAsset(request.id, request.bookId, request.itemId, request.assetType);
+    onGetItemAsset(request.id, request.bookId, request.itemId, request.assetType, request.key);
   } else if (request.type == "putItemAsset") {
-    onPutItemAsset(request.id, request.bookId, request.itemId, request.assetType, request.asset);
+    onPutItemAsset(
+      request.id,
+      request.bookId,
+      request.itemId,
+      request.assetType,
+      request.key,
+      request.asset,
+    );
   } else if (request.type == "delItemAsset") {
-    onDelItemAsset(request.id, request.bookId, request.itemId, request.assetType);
+    onDelItemAsset(request.id, request.bookId, request.itemId, request.assetType, request.key);
   } else if (request.type == "getInfo") {
     onGetInfo(request.id, request.itemId, request.infoType);
   } else if (request.type == "putInfo") {

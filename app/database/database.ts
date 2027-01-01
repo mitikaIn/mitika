@@ -42,9 +42,20 @@ export interface Database {
   putItem(item: Item): Promise<void>;
   delItem(item: Item): Promise<void>;
 
-  getItemAsset(bookId: string, id: string, type: AssetType): Promise<Blob | null>;
-  putItemAsset(bookId: string, id: string, type: AssetType, asset: Blob): Promise<void>;
-  delItemAsset(bookId: string, id: string, type: AssetType): Promise<void>;
+  getItemAsset(
+    bookId: string,
+    id: string,
+    type: AssetType,
+    key: string | null,
+  ): Promise<Blob | null>;
+  putItemAsset(
+    bookId: string,
+    id: string,
+    type: AssetType,
+    key: string | null,
+    asset: Blob,
+  ): Promise<void>;
+  delItemAsset(bookId: string, id: string, type: AssetType, key: string | null): Promise<void>;
 
   getInfo<T extends InfoType>(itemId: string, type: T): Promise<Extract<Info, { type: T }> | null>;
   putInfo(info: Info): Promise<void>;

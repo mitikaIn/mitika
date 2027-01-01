@@ -245,6 +245,7 @@ async function onSaveClick() {
         book.value.id,
         item.id,
         AssetType.Content,
+        null,
         newItemContent.get(item.id)!,
       );
   }

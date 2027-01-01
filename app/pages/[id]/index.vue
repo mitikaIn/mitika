@@ -220,7 +220,7 @@ onMounted(async () => {
   cover.value = await database.getBookAsset(book.value.id, AssetType.Cover);
   if (!cover.value) {
     for (const item of items.value) {
-      const itemCover = await database.getItemAsset(book.value.id, item.id, AssetType.Cover);
+      const itemCover = await database.getItemAsset(book.value.id, item.id, AssetType.Cover, null);
       if (itemCover) {
         await database.putBookAsset(book.value.id, AssetType.Cover, itemCover);
         cover.value = itemCover;

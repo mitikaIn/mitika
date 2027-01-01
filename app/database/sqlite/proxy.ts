@@ -218,22 +218,38 @@ export class Proxy implements Database {
     await this.send(request);
   }
 
-  async getItemAsset(bookId: string, itemId: string, assetType: AssetType): Promise<Blob | null> {
+  async getItemAsset(
+    bookId: string,
+    itemId: string,
+    assetType: AssetType,
+    key: string | null,
+  ): Promise<Blob | null> {
     const id = this.requestId++;
-    const request = { type: "getItemAsset", id, bookId, itemId, assetType } as const;
+    const request = { type: "getItemAsset", id, bookId, itemId, assetType, key } as const;
     const asset: Blob = await this.send(request);
     return asset;
   }
 
-  async putItemAsset(bookId: string, itemId: string, assetType: AssetType, asset: Blob) {
+  async putItemAsset(
+    bookId: string,
+    itemId: string,
+    assetType: AssetType,
+    key: string | null,
+    asset: Blob,
+  ) {
     const id = this.requestId++;
-    const request = { type: "putItemAsset", id, bookId, itemId, assetType, asset } as const;
+    const request = { type: "putItemAsset", id, bookId, itemId, assetType, key, asset } as const;
     await this.send(request);
   }
 
-  async delItemAsset(bookId: string, itemId: string, assetType: AssetType): Promise<void> {
+  async delItemAsset(
+    bookId: string,
+    itemId: string,
+    assetType: AssetType,
+    key: string | null,
+  ): Promise<void> {
     const id = this.requestId++;
-    const request = { type: "delItemAsset", id, bookId, itemId, assetType } as const;
+    const request = { type: "delItemAsset", id, bookId, itemId, key, assetType } as const;
     await this.send(request);
   }
 
