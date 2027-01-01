@@ -138,7 +138,7 @@ import { AnnotationTool } from "./common";
 
 const t = useTranslate("components.Pdf.AnnotationOptionsDialog");
 
-const tool = defineModel<AnnotationTool>("tool");
+const tool = defineModel<AnnotationTool>("tool", { default: AnnotationTool.Pencil });
 const color = defineModel<string>("color", { default: "" });
 const size = defineModel<number>("size", { default: 0 });
 const opacity = defineModel<number>("opacity", { default: 0 });
