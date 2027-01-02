@@ -24,6 +24,8 @@ function themePalette(): Palette {
   const foreground = rgb(style.color);
   const background = rgb(style.backgroundColor);
 
+  temp.remove();
+
   return { foreground, background };
 }
 
