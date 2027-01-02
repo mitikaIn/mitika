@@ -32,7 +32,7 @@
           <span>{{ formatScale(MAX_SCALE) }}</span>
         </div>
         <input
-          v-model.number="scale"
+          v-model.number.lazy="scale"
           class="range w-full"
           id="zoom"
           :max="MAX_SCALE"
