@@ -1,6 +1,6 @@
 # Mitika
 
-![Mitika logo, inspired by the Hindu goddess Saraswati](./public/icon.png)
+![Mitika logo, inspired by the Hindu goddess Saraswati](./public/icons/iconBackground512.png)
 
 Mitika is a free and open-source audiobook player and ebook reader without any
 ads or tracking. All your books are stored locally on your device, keeping your
