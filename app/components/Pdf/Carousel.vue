@@ -1,5 +1,5 @@
 <template>
-  <Viewport
+  <PdfViewport
     class="pdfCarousel flex flex-col"
     :data-layout="layout"
     :navigable="interaction.mode == PdfInteractionMode.Navigate"
@@ -29,7 +29,7 @@
         :page="pages.content[pages.content.length - 1]!" />
     </ol>
     <OpenUriDialog ref="openUriDialog" />
-  </Viewport>
+  </PdfViewport>
 </template>
 <script setup lang="ts">
 import { useLogger } from "@/logging";

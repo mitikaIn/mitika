@@ -13,7 +13,7 @@ import { useLogger } from "@/logging";
 
 const { navigable } = defineProps<{ navigable: boolean }>();
 
-const { debug } = useLogger("viewport");
+const { debug } = useLogger("pdfViewport");
 
 let x = 0;
 let y = 0;
