@@ -2,7 +2,7 @@ export default {
   title: "Options",
   appearance: {
     title: "Appearance",
-    zoom: "Zoom",
+    scale: "Zoom",
     resizePolicy: {
       label: "Resize policy",
       placeholder: "Choose a resize policy",

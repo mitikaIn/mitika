@@ -23,8 +23,8 @@
         </legend>
         <label
           class="label"
-          for="zoom">
-          {{ t("appearance.zoom") }}
+          for="scale">
+          {{ t("appearance.scale") }}
         </label>
         <div class="flex w-full flex-row items-center gap-2">
           <span>{{ formatScale(MIN_SCALE) }}</span>
@@ -34,7 +34,7 @@
         <input
           v-model.number.lazy="scale"
           class="range w-full"
-          id="zoom"
+          id="scale"
           :max="MAX_SCALE"
           :min="MIN_SCALE"
           :step="SCALE_STEP"
