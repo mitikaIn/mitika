@@ -1,7 +1,10 @@
 <template>
   <PdfViewport
+    v-model="scale"
     class="pdfCarousel flex flex-col"
     :data-layout="layout"
+    :maxScale="MAX_SCALE"
+    :minScale="MIN_SCALE"
     :navigable="interaction.mode == PdfInteractionMode.Navigate"
     @scrollend="onScrollEnd">
     <ol

@@ -9,7 +9,6 @@
       '--duration': `${DURATION}ms`,
       '--filter': `url(#${tintFilterId})`,
       '--rotation': `${pdf.rotation}deg`,
-      '--scale': pdf.scale,
     }">
     <template v-if="state == State.Opening">
       <div class="skeleton grow" />
